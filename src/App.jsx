@@ -922,7 +922,7 @@ const Experience = () => {
 
                 <p className="text-[#F5F5DC]/50 text-sm flex items-center justify-center md:justify-start gap-2">
                   <MapPin size={16} className="text-[#D4AF37]/60" />
-                  Remote / Hybrid
+                  Work from Home
                 </p>
 
               </div>
