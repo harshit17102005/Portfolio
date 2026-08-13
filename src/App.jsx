@@ -986,7 +986,7 @@ const Skills = () => {
 
         {/* Main Heading */}
         <RevealOnScroll className="w-full flex flex-col items-center mb-20 md:translate-x-32 lg:translate-x-64">
-          <h2 className="text-4xl md:text-6xl font-bold text-[#F5F5DC] mb-6 text-center">Technical Arsenal</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#F5F5DC] mb-6 text-center">Technical Arsenal</h2>
           <div className="w-24 h-1 bg-[#F5F5DC]/30 mx-auto rounded-full"></div>
           <p className="text-[#F5F5DC]/80 text-xl mt-6 text-center max-w-3xl mx-auto">
             The powerful tools and technologies I use to architect and build robust digital solutions.
@@ -1036,7 +1036,7 @@ const Projects = () => {
 
         {/* Main Heading */}
         <RevealOnScroll className="w-full flex flex-col items-center mb-20">
-          <h2 className="text-4xl md:text-6xl font-bold text-[#F5F5DC] mb-6 text-center">Featured Projects</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#F5F5DC] mb-6 text-center">Featured Projects</h2>
           <div className="w-24 h-1 bg-[#F5F5DC]/30 mx-auto rounded-full"></div>
           <p className="text-[#F5F5DC]/80 text-xl mt-6 text-center max-w-3xl mx-auto">
             A showcase of my finest work, ranging from complex full-stack applications to focused utility tools.
