@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import BlurText from './BlurText';
 import { Instagram } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -278,6 +278,9 @@ const RevealOnScroll = ({ children, delay = 0, className = "" }) => {
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -295,9 +298,58 @@ const Navbar = () => {
     { label: "Contact", href: "/contact" },
   ];
 
+  const handleMobileClick = (href) => {
+    setIsOpen(false);
+    if (href.includes('#')) {
+       if (location.pathname !== '/') {
+          navigate('/');
+          setTimeout(() => {
+             const target = document.querySelector(href.split('/')[1]);
+             if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+       } else {
+          const target = document.querySelector(href.split('/')[1]);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+       }
+    } else {
+      navigate(href);
+      window.scrollTo(0,0);
+    }
+  };
+
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 flex justify-center ${scrolled ? 'bg-black/95 backdrop-blur-md shadow-lg py-2' : 'bg-transparent py-4'}`}>
-      <GooeyNav items={navItems} />
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/95 backdrop-blur-md shadow-lg py-2' : 'bg-transparent py-4'}`}>
+      <div className="w-full flex justify-end md:justify-center px-4 md:px-0">
+        
+        {/* Desktop Navigation */}
+        <div className="hidden md:block">
+          <GooeyNav items={navItems} />
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <button 
+          className="md:hidden text-[#F5F5DC] p-2 focus:outline-none relative z-50"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {isOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-md border-t border-[#F5F5DC]/10 shadow-2xl flex flex-col items-center py-6 gap-6 z-40">
+          {navItems.map((item, idx) => (
+            <button
+              key={idx}
+              onClick={() => handleMobileClick(item.href)}
+              className="text-[#F5F5DC] text-lg font-medium hover:text-[#D4AF37] transition-colors"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
     </nav>
   );
 };
